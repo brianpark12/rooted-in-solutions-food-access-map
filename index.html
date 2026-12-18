@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooted in Solutions · Urban Atlanta Food Access Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --brand:#1d3a2a; --green:#2f6b4a; --leaf:#4f9a6a;
+  --bg:#f3f6f2; --card:#ffffff; --ink:#1c2620; --mute:#5d6a62; --line:#dde5de; --head:#1d3a2a;
+  --desert:#c2410c; --warn:#fff4d6; --warn-ink:#6b4e00; --shadow:0 1px 2px rgba(20,40,28,.06),0 4px 14px rgba(20,40,28,.07);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#111915; --card:#1a251e; --ink:#e8efe9; --mute:#a1b2a7; --line:#2b3a31; --head:#cfe6d6;
+  --warn:#3a2f10; --warn-ink:#f1d98a; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25)}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;margin:0;color:var(--head)}
+button{font:inherit;cursor:pointer}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:18px;padding:10px 22px;background:#fff;border-bottom:3px solid var(--leaf);box-shadow:0 2px 8px rgba(20,40,28,.08);flex:none;position:relative;z-index:5}
+header img{height:46px;width:auto;display:block}
+header .divider{width:1px;height:34px;background:#d6e0d8}
+header h1{font-size:19px;font-weight:500;letter-spacing:.01em;color:var(--brand);flex:1;min-width:0;line-height:1.25}
+.header-sprout{width:26px;height:26px;flex:none;color:var(--green)}
+.sample{background:var(--warn);color:var(--warn-ink);padding:7px 22px;font-size:13px;flex:none;border-bottom:1px solid rgba(0,0,0,.06)}
+@media(max-width:700px){header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo title sprout";gap:6px 10px;padding:8px 12px}header img{grid-area:logo;height:34px}header .divider{display:none}header h1{grid-area:title;font-size:13px}header .header-sprout{grid-area:sprout;width:22px;height:22px}.sample{padding:6px 12px;font-size:12px}}
+</style>
+<header>
+  <img src="logo.png" alt="Rooted in Solutions">
+  <span class="divider" aria-hidden="true"></span>
+  <h1 id="title">Youth-Led Nonprofit fight Food Deserts and Food Insecurity</h1>
+  <svg class="header-sprout" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M16 14C8 14 5 10 5 4c6.5 0 11 3.5 11 10Z" fill="#e2efe5"></path>
+    <path d="M16 13C16 6.5 20 3 27 3c0 6.5-3.5 10-11 10Z" fill="#e2efe5"></path>
+    <path d="M16 14v14m0-8c-1.5-1.7-3.5-2.6-6-3"></path>
+  </svg>
+</header>
+<div class="sample" id="sampleBanner" hidden><strong>Sample data.</strong> Every number, area and garden shown here is made up as a placeholder and will be replaced with real data.</div>
+
+<style>
+main{flex:1;min-height:0;display:grid;grid-template-columns:360px 1fr}
+aside{overflow:auto;padding:16px;background:var(--bg);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);transition:border-color .18s ease,box-shadow .18s ease}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px;font-weight:600;color:var(--mute)}
+#map{min-height:360px;background:#e8eee8;position:relative;box-shadow:inset 0 0 0 1px rgba(29,58,42,.12)}
+.leaflet-container{font:inherit;background:#e8eee8}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink);transition:border-color .18s ease,box-shadow .18s ease}
+input[type=search]:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(79,154,106,.14);outline:none}
+input[type=search]::placeholder{color:var(--mute)}
+#results{list-style:none;margin:6px 0 0;padding:0}
+#results button{width:100%;text-align:left;background:none;border:0;padding:8px 10px;color:var(--ink);border-radius:8px}
+#results button:hover{background:var(--bg)}
+#results .muted{padding:6px 10px}
+.layers{display:flex;flex-direction:column;gap:4px}
+label.opt{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:background .18s ease,border-color .18s ease}
+label.opt:hover{background:var(--bg)}
+label.opt:has(input:checked){background:var(--bg);border-color:var(--line)}
+label.opt input{accent-color:var(--green);width:16px;height:16px;margin:0;flex:none}
+label.opt .txt{flex:1;min-width:0}
+.layer-note{margin:0 10px 6px;font-size:12px;color:var(--mute)}
+.sw{width:50px;height:12px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.14);box-shadow:inset 0 1px 2px rgba(255,255,255,.25),0 1px 2px rgba(20,40,28,.08)}
+.sep{height:1px;background:var(--line);margin:10px 0 6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.stat b{display:block;font:600 24px/1.1 Jost,system-ui,sans-serif;color:var(--head)}
+.stat span{font-size:12px;color:var(--mute)}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0 0}
+dt{color:var(--mute);font-size:14px}dd{margin:0;font-weight:600;text-align:right}
+dl>*{padding-bottom:6px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;background:var(--desert);color:#fff;border-radius:99px;padding:2px 11px;font-size:12px;font-weight:600}
+.muted{color:var(--mute);font-size:13px}
+#detail h2.name{font:500 20px/1.2 Jost,system-ui,sans-serif;text-transform:none;letter-spacing:.01em;color:var(--head);margin-bottom:6px}
+#detail .kicker{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);font-weight:600;margin-bottom:4px}
+#detail ul{margin:8px 0 0;padding-left:20px}
+#detail li{margin:3px 0}
+#detail .stats{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.back{display:none;margin-top:12px;background:none;border:1px solid var(--line);color:var(--green);border-radius:999px;padding:6px 14px}
+.gmarker{width:28px;height:28px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:grid;place-items:center;transition:transform .15s}
+.gmarker:hover{transform:scale(1.18)}
+.gmarker svg{width:14px;height:14px;fill:#fff}
+.leaflet-tooltip{font:13px/1.45 system-ui,sans-serif;border-radius:8px;padding:6px 10px}
+.maplegend{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 4px 16px rgba(20,40,28,.16);width:230px;font-size:13px}
+.maplegend b{display:block;font:500 14px Jost,system-ui,sans-serif;color:var(--head);margin-bottom:6px}
+.legend-row{display:flex;margin:2px 0}
+.legend-row i{flex:1;height:12px;display:block}
+.legend-row i:first-child{border-radius:6px 0 0 6px}.legend-row i:last-child{border-radius:0 6px 6px 0}
+.legend-lab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.leaflet-control-attribution{font-size:9px!important;line-height:1.35;padding:2px 5px!important;background:transparent!important;box-shadow:none!important;border:0!important;text-shadow:0 1px 2px #fff,0 0 3px #fff}
+path.leaflet-interactive:focus{outline:none;stroke:#1d3a2a;stroke-width:3.5px;vector-effect:non-scaling-stroke}
+.leaflet-bar a.reset{font:600 12px system-ui;width:auto;padding:0 10px;line-height:30px;color:#1d3a2a}
+.basemap-switch{display:flex;gap:0;background:#fff;border:1px solid rgba(0,0,0,.2);border-radius:8px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.22)}
+.basemap-switch button{border:0;background:#fff;color:var(--brand);padding:8px 11px;font-size:12px;font-weight:600;transition:background .18s ease,color .18s ease}
+.basemap-switch button+button{border-left:1px solid #ccd5ce}
+.basemap-switch button[aria-pressed=true]{background:#fff;color:#1d3a2a;box-shadow:inset 0 -2px 0 #2f6b4a}
+.level-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px}
+.level-switch button{border:0;border-radius:999px;padding:8px 12px;background:transparent;color:var(--green);font-weight:600}
+.level-switch button[aria-pressed=true]{background:var(--green);color:#fff}
+@media(max-width:820px){
+  html,body{height:auto}body{display:block}
+  main{display:block}
+  #map{height:62vh;min-height:340px}
+  aside{overflow:visible;border-right:0;border-top:1px solid var(--line)}
+  .back{display:inline-block}
+  .maplegend{width:190px}
+}
+</style>
+<main>
+  <aside aria-label="Map controls and details">
+    <section class="card">
+      <h2>Find a place</h2>
+      <input type="search" id="search" placeholder="Search a partner, school, tract or city" aria-label="Search a partner, school, tract or city" autocomplete="off">
+      <ul id="results"></ul>
+    </section>
+    <section class="card">
+      <h2>Geographic level</h2>
+      <div class="level-switch" role="group" aria-label="Map geographic level">
+        <button type="button" id="countyLevelBtn" aria-pressed="true">County</button>
+        <button type="button" id="cityLevelBtn" aria-pressed="false">City / tract</button>
+      </div>
+      <p class="layer-note" id="levelNote">County indicators for the 28 selected Georgia counties.</p>
+    </section>
+    <section class="card">
+      <h2>Map layer</h2>
+      <div class="layers" id="layerOpts" role="radiogroup" aria-label="Map layer"></div>
+      <div class="sep"></div>
+      <label class="opt"><input type="checkbox" id="gardenToggle" checked> <span class="txt">Gardens, partners & schools</span></label>
+      <p class="layer-note">33 listed network locations. Pins marked approximate need an exact address.</p>
+    </section>
+    <section class="card">
+      <h2>At a glance</h2>
+      <div class="stats" id="summary"></div>
+    </section>
+    <section class="card" id="detail" aria-live="polite">
+      <h2>Details</h2>
+      <p class="muted" style="margin:0">Click an area on the map or a garden marker to see its numbers and impacts.</p>
+    </section>
+    <p class="muted" id="sources" style="margin:0 2px"></p>
+  </aside>
+  <div id="map" role="application" aria-label="Interactive map of Atlanta-area census tracts and cities"></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  var DARK='#1d3a2a';
+  var LAYERS=[
+    {key:'poverty_rate',label:'Poverty rate',fmt:function(v){return v.toFixed(1)+'%'},colors:['#fef0d9','#fdcc8a','#fc8d59','#e34a33','#b30000']},
+    {key:'median_income',label:'Median household income',fmt:function(v){return '$'+Math.round(v).toLocaleString()},colors:['#eff3ff','#bdd7e7','#6baed6','#3182bd','#08519c']},
+    {key:'food_insecurity',label:'Food insecurity rate',fmt:function(v){return v.toFixed(1)+'%'},colors:['#f2f0f7','#cbc9e2','#9e9ac8','#756bb1','#54278f']},
+    {key:'food_access_priority',label:'Food-access priority',binary:true,colors:['#dfe9e1','#c2410c']}
+  ];
+  var active=LAYERS[0], cur=null, countyLayer, tractLayer, cityLayer, areaLayer, gardenLayer, selected=null, counties, tracts, gardens, cities, cfg, map, legendEl, basemapLayer, activeBasemap, level='county';
+
+  function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.innerHTML=h;return e}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function num(n){return Number(n).toLocaleString()}
+  function $(id){return document.getElementById(id)}
+
+  Promise.all(['data/config.json','data/us-counties-selected.geojson','data/tracts.geojson','data/gardens.json','data/municipalities.geojson'].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('Could not load '+u);return r.json()})}))
+  .then(function(d){cfg=d[0];counties=d[1];tracts=d[2];gardens=d[3].gardens;cities=d[4];init()})
+  .catch(function(e){$('map').innerHTML='<p style="padding:20px">The map data could not be loaded.</p>';if(window.console)console.error(e)});
+
+  function activeData(){return level==='county'?counties:tracts}
+  function breaks(l){
+    var v=activeData().features.map(function(f){return f.properties[l.key]}).filter(function(n){return typeof n==='number'&&isFinite(n)}),mn=v.length?Math.min.apply(null,v):0,mx=v.length?Math.max.apply(null,v):0,st=(mx-mn)/5,b=[];
+    for(var i=0;i<=5;i++)b.push(mn+st*i);return b;
+  }
+  function colorFor(l,v,b){
+    if(l.binary)return v?l.colors[1]:l.colors[0];
+    if(typeof v!=='number'||!isFinite(v))return '#b9c3bc';
+    var i=Math.min(4,Math.max(0,Math.floor((v-b[0])/((b[5]-b[0])/5))));return l.colors[i];
+  }
+  function layerLabel(l){return level==='city'&&l.key==='food_insecurity'?'Food insecurity rate (parent county proxy)':l.label}
+  function baseStyle(f){return {fillColor:colorFor(active,f.properties[active.key],cur),fillOpacity:activeBasemap==='satellite' ? .34 : .68,color:'#ffffff',weight:1.5}}
+  function restyle(layer){
+    var s=baseStyle(layer.feature);
+    if(selected&&selected.layer===layer){s.color=DARK;s.weight=3.5}
+    layer.setStyle(s);
+  }
+  function valText(p){return active.binary?(p.food_access_priority?'High food-access priority':'Lower food-access priority'):(typeof p[active.key]==='number'&&isFinite(p[active.key])?active.fmt(p[active.key]):'Data unavailable')}
+  function makeAreaLayer(data){
+    return L.geoJSON(data,{style:baseStyle,onEachFeature:function(f,layer){
+      layer.bindTooltip(function(){var p=f.properties;return '<b>'+esc(p.name)+'</b><br>'+esc(layerLabel(active))+': '+valText(p)},{sticky:true});
+      layer.on('mouseover',function(){layer.setStyle({color:DARK,weight:3});if(layer.bringToFront)layer.bringToFront()});
+      layer.on('mouseout',function(){restyle(layer)});
+      layer.on('click',function(){selectArea(f,layer)});
+    }});
+  }
+
+  function init(){
+    $('title').textContent=cfg.title;
+    document.title='Rooted in Solutions · '+cfg.title;
+    if(cfg.sample_data)$('sampleBanner').hidden=false;
+    var s=cfg.sources||{};$('sources').textContent='Sources: '+Object.keys(s).map(function(k){return s[k]}).join(' · ');
+
+    cur=breaks(active);
+    map=L.map('map',{minZoom:6,maxZoom:19,zoomSnap:.25}).setView(cfg.center,cfg.zoom);
+    activeBasemap=cfg.default_basemap||'satellite';
+    setBasemap(activeBasemap);
+    map.attributionControl.setPrefix(false);
+
+    // Layer options
+    var box=$('layerOpts');
+    LAYERS.forEach(function(l,i){
+      var sw=l.binary?'linear-gradient(90deg,'+l.colors[0]+' 50%,'+l.colors[1]+' 50%)':'linear-gradient(90deg,'+l.colors.join(',')+')';
+      var lab=el('label',{'class':'opt'},'<input type="radio" name="layer"'+(i?'':' checked')+'><span class="txt">'+esc(layerLabel(l))+'</span><span class="sw" style="background:'+sw+';background-color:'+l.colors[l.colors.length-1]+';background-repeat:no-repeat;background-size:100% 100%"></span>');
+      lab.firstChild.addEventListener('change',function(){active=l;draw()});
+      box.appendChild(lab);
+    });
+
+    // Area layers
+    countyLayer=makeAreaLayer(counties);
+    tractLayer=makeAreaLayer(tracts);
+    cityLayer=tractLayer;
+    areaLayer=countyLayer;
+    areaLayer.addTo(map);
+    map.fitBounds(areaLayer.getBounds(),{padding:[20,20]});
+    $('countyLevelBtn').addEventListener('click',function(){setLevel('county')});
+    $('cityLevelBtn').addEventListener('click',function(){setLevel('city')});
+
+    // Gardens
+    var leaf='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 4 9.5 4 15c0 1.6.4 3 1 4 1-4 4-7 8-9-3 3-5 6-5.6 10.5.9.3 2.1.5 3.6.5 6 0 9-6 9-17z"/></svg>';
+    gardenLayer=L.layerGroup(gardens.map(function(g){
+      var markerColors={'Garden':'#2f6b4a','Cobb Master Gardeners':'#6b7d32','Partner':'#7650a1','School':'#2176ae'};
+      var markerColor=markerColors[g.category]||'#2f6b4a';
+      var m=L.marker([g.lat,g.lng],{title:g.name,icon:L.divIcon({className:'',html:'<div class="gmarker" style="background:'+markerColor+'">'+leaf+'</div>',iconSize:[28,28],iconAnchor:[14,14]}),keyboard:true});
+      m.bindTooltip(esc(g.name)+' · '+esc(g.category),{direction:'top',offset:[0,-14]});
+      m.on('click',function(){showGarden(g)});
+      return m}));
+    gardenLayer.addTo(map);
+    $('gardenToggle').addEventListener('change',function(e){e.target.checked?gardenLayer.addTo(map):map.removeLayer(gardenLayer)});
+
+    var bc=L.control({position:'topright'});
+    bc.onAdd=function(){
+      var d=L.DomUtil.create('div','basemap-switch'),sat=L.DomUtil.create('button','',d),plain=L.DomUtil.create('button','',d);
+      sat.type=plain.type='button';sat.textContent='Satellite';plain.textContent='Plain map';
+      sat.setAttribute('aria-pressed',activeBasemap==='satellite'?'true':'false');
+      plain.setAttribute('aria-pressed',activeBasemap==='plain'?'true':'false');
+      sat.addEventListener('click',function(){setBasemap('satellite')});
+      plain.addEventListener('click',function(){setBasemap('plain')});
+      L.DomEvent.disableClickPropagation(d);
+      return d;
+    };
+    bc.addTo(map);
+    map.on('basemapchange',function(){
+      var buttons=document.querySelectorAll('.basemap-switch button');
+      if(buttons.length===2){
+        buttons[0].setAttribute('aria-pressed',activeBasemap==='satellite'?'true':'false');
+        buttons[1].setAttribute('aria-pressed',activeBasemap==='plain'?'true':'false');
+      }
+    });
+
+    // Legend (on the map, so it stays visible on phones)
+    var lc=L.control({position:'bottomleft'});
+    lc.onAdd=function(){legendEl=L.DomUtil.create('div','maplegend');return legendEl};
+    lc.addTo(map);
+    // Reset view button
+    var rc=L.control({position:'topleft'});
+    rc.onAdd=function(){
+      var d=L.DomUtil.create('div','leaflet-bar'),a=L.DomUtil.create('a','reset',d);
+      a.href='#';a.textContent='Reset view';a.setAttribute('role','button');a.title='Show the whole area';
+      a.addEventListener('click',function(e){e.preventDefault();map.fitBounds(areaLayer.getBounds(),{padding:[20,20]})});
+      return d};
+    rc.addTo(map);
+
+    summary();draw();
+    $('search').addEventListener('input',search);
+  }
+
+  function setBasemap(name){
+    var basemaps=cfg.basemaps||{},choice=basemaps[name];
+    if(!choice)return;
+    activeBasemap=name;
+    if(basemapLayer)map.removeLayer(basemapLayer);
+    basemapLayer=L.tileLayer(choice.url,{attribution:choice.attribution||'',maxZoom:19,subdomains:choice.subdomains||'abc',keepBuffer:3,updateWhenIdle:false,updateWhenZooming:false});
+    basemapLayer.addTo(map);
+    if(areaLayer)areaLayer.eachLayer(restyle);
+    if(map)map.fire('basemapchange');
+  }
+
+  function setLevel(name){
+    if(name===level)return;
+    if(areaLayer&&map.hasLayer(areaLayer))map.removeLayer(areaLayer);
+    level=name;
+    areaLayer=level==='city'?cityLayer:countyLayer;
+    areaLayer.eachLayer(restyle);
+    areaLayer.addTo(map);
+    map.fitBounds(areaLayer.getBounds(),{padding:[20,20]});
+    $('countyLevelBtn').setAttribute('aria-pressed',level==='county'?'true':'false');
+    $('cityLevelBtn').setAttribute('aria-pressed',level==='city'?'true':'false');
+    $('levelNote').textContent=level==='county'
+      ?'County indicators for the 28 selected Georgia counties.'
+      :'Census tracts subdividing Fulton, Gwinnett, DeKalb, Cobb and Clayton counties.';
+    document.querySelectorAll('#layerOpts .txt').forEach(function(label,i){label.textContent=layerLabel(LAYERS[i])});
+    selected=null;
+    $('detail').innerHTML='<h2>Details</h2><p class="muted" style="margin:0">Click a '+(level==='county'?'county':'census tract')+' on the map or a garden marker to see its indicators.</p>';
+    summary();
+    draw();
+  }
+
+  function draw(){
+    cur=active.binary?null:breaks(active);
+    areaLayer.eachLayer(restyle);
+    if(active.binary){
+      var priorityNote=level==='county'
+          ?'County-level screening proxy: poverty is at least 13% or food insecurity is at/above the Georgia rate.'
+        :'Census-tract screening proxy: below 150% poverty or no-vehicle access indicators.';
+      legendEl.innerHTML='<b>Food-access priority</b><div style="display:flex;gap:14px;margin:4px 0 6px"><span><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:'+active.colors[1]+';vertical-align:-2px"></i> Higher priority</span><span><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:'+active.colors[0]+';vertical-align:-2px;border:1px solid #b9c7bd"></i> Lower priority</span></div><div class="legend-lab" style="display:block">'+priorityNote+' Not an official USDA food-desert designation; USDA low-income/low-access status is assessed at census-tract level.</div>';
+    }else{
+      var missing=activeData().features.some(function(f){return typeof f.properties[active.key]!=='number'||!isFinite(f.properties[active.key])});
+      legendEl.innerHTML='<b>'+esc(layerLabel(active))+'</b><div class="legend-row">'+active.colors.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div><div class="legend-lab"><span>'+active.fmt(cur[0])+'</span><span>'+active.fmt(cur[5])+'</span></div>'+(missing?'<div class="legend-lab" style="justify-content:flex-start;gap:6px;margin-top:5px"><i style="display:inline-block;width:12px;height:12px;background:#b9c3bc;border-radius:2px"></i> Data unavailable</div>':'');
+    }
+  }
+
+  function summary(){
+    var t=activeData().features.map(function(f){return f.properties}),pop=0,dpop=0,dn=0,pv=0,areaName=level==='county'?'counties':'census tracts';
+    t.forEach(function(p){pop+=p.population;if(typeof p.poverty_rate==='number'&&isFinite(p.poverty_rate))pv+=p.poverty_rate*p.population;if(p.food_access_priority){dn++;dpop+=p.population}});
+    var gardenCount=gardens.filter(function(g){return g.category==='Garden'}).length;
+    var masterGardeners=gardens.filter(function(g){return g.category==='Cobb Master Gardeners'}).length;
+    var partners=gardens.filter(function(g){return g.category==='Partner'}).length;
+    var schools=gardens.filter(function(g){return g.category==='School'}).length;
+    var items=[[t.length,level==='county'?'selected counties':'census tracts'],[gardenCount,'gardens'],[masterGardeners,'Cobb Master Gardeners'],[partners,'partners'],[schools,'schools'],[dn,'high-priority '+areaName],[num(dpop),'people in high-priority '+areaName],[(pv/pop).toFixed(1)+'%','population-weighted poverty rate']];
+    $('summary').innerHTML=items.map(function(i){return '<div class="stat"><b>'+i[0]+'</b><span>'+i[1]+'</span></div>'}).join('');
+  }
+
+  function toDetail(){
+    if(window.innerWidth<=820){var d=$('detail');if(d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})}
+  }
+  function backBtn(){return '<button class="back" type="button" onclick="document.getElementById(\'map\').scrollIntoView({behavior:\'smooth\'})">↑ Back to map</button>'}
+
+  function selectArea(f,layer){
+    var prev=selected;selected={f:f,layer:layer};
+    if(prev)restyle(prev.layer);
+    restyle(layer);if(layer.bringToFront)layer.bringToFront();
+    var p=f.properties,isCity=level==='city',incomeLabel='Median household income';
+    var incomeText=typeof p.median_income==='number'?'$'+num(p.median_income):'Not available in ACS 2024';
+    var priorityText=isCity
+      ?'Food-access priority is a census-tract screening proxy based on poverty and no-vehicle access, not an official USDA food-desert designation.'
+      : 'Food-access priority is a county-level screening proxy, not an official USDA food-desert designation.';
+    var dataNote=isCity
+      ?'The poverty and population figures are 2018-2022 ACS census-tract estimates. Food-insecurity and median-income values use the parent county estimates as tract-level context.'
+      :'Food insecurity estimates are from Feeding America Map the Meal Gap 2024.';
+    if(isCity){incomeLabel='Parent county median household income proxy'}
+    if(isCity&&p.statistics_method.indexOf('tract proxy')>-1){
+      incomeLabel='Household income proxy (weighted tract medians)';
+      dataNote+=' ACS population and poverty figures use '+p.statistics_tract_count+' whole 2020 census tracts assigned to the city by interior point; this income proxy is a household-weighted average of tract medians, not a city-level median.';
+    }
+    if(isCity&&p.statistics_method.indexOf('county proxy')>-1){
+      incomeLabel='Household income proxy (county median)';
+      dataNote+=' The place-level median household income is unavailable in ACS 2024, so this value uses the '+esc(p.parent_county)+' median as a proxy.';
+    }
+    $('detail').innerHTML='<div class="kicker">'+(isCity?'Census tract': 'County')+'</div><h2 class="name">'+esc(p.name)+'</h2>'+(p.food_access_priority?'<span class="tag">Higher food-access priority ('+(isCity?'tract':'county')+'-level proxy)</span>':'')+
+     '<dl><dt>Population ('+(isCity?'ACS 2018-2022':'ACS 2024')+')</dt><dd>'+num(p.population)+'</dd><dt>Poverty rate ('+(isCity?'below 150% ACS estimate':'ACS 2024')+')</dt><dd>'+((typeof p.poverty_rate==='number'&&isFinite(p.poverty_rate))?p.poverty_rate.toFixed(1)+'%':'Data unavailable')+'</dd><dt>'+incomeLabel+'</dt><dd>'+incomeText+'</dd><dt>Food insecurity rate ('+(isCity?'parent county proxy':'2024')+')</dt><dd>'+((typeof p.food_insecurity==='number'&&isFinite(p.food_insecurity))?p.food_insecurity.toFixed(1)+'%':'Data unavailable')+'</dd><dt>'+ (isCity?'Estimated tract people experiencing food insecurity':'People experiencing food insecurity')+'</dt><dd>'+((typeof p.food_insecure_population==='number'&&isFinite(p.food_insecure_population))?num(p.food_insecure_population):'Data unavailable')+'</dd></dl><p class="muted">'+dataNote+' '+priorityText+' USDA low-income/low-access classifications are assessed at census-tract level.</p>'+backBtn();
+    toDetail();
+  }
+  function showGarden(g){
+    $('detail').innerHTML='<div class="kicker">'+esc(g.category)+'</div><h2 class="name">'+esc(g.name)+'</h2><p class="muted" style="margin:0 0 8px">'+esc(g.address)+'</p><p style="margin:0">'+esc(g.description)+'</p>'+
+     '<h3 style="font-size:15px;margin-top:14px">Network role</h3><ul>'+g.impacts.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>'+
+     (g.location_precision==='approximate'?'<p class="muted">Approximate map pin: the exact site address has not been verified.</p>':'<p class="muted">Map pin matched to a named location. Confirm its street address before visiting.</p>')+backBtn();
+    toDetail();
+  }
+
+  function search(e){
+    var q=e.target.value.trim().toLowerCase(),ul=$('results');ul.innerHTML='';
+    if(!q)return;
+    var hits=[];
+    gardens.forEach(function(g){if(g.name.toLowerCase().indexOf(q)>-1||g.address.toLowerCase().indexOf(q)>-1)hits.push({label:g.name+' ('+g.category+')',go:function(){map.setView([g.lat,g.lng],14);showGarden(g)}})});
+    areaLayer.eachLayer(function(l){var p=l.feature.properties;if(p.name.toLowerCase().indexOf(q)>-1)hits.push({label:p.name,go:function(){map.fitBounds(l.getBounds(),{padding:[24,24],maxZoom:13});selectArea(l.feature,l)}})});
+    if(!hits.length)ul.innerHTML='<li class="muted">No matches</li>';
+    hits.slice(0,6).forEach(function(h){var li=el('li'),b=el('button',{type:'button'},esc(h.label));b.addEventListener('click',h.go);li.appendChild(b);ul.appendChild(li)});
+  }
+
+})();
+</script>
+</body>
+</html>
