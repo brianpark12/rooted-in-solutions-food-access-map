@@ -1,0 +1,730 @@
+{
+  "gardens": [
+    {
+      "id": "G01",
+      "name": "Nicholas House homeless Shelter",
+      "lat": 33.744,
+      "lng": -84.371,
+      "address": "Atlanta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "approximate",
+      "description": "Nicholas House homeless Shelter is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G02",
+      "name": "Stone Mountain Community Garden",
+      "lat": 33.805,
+      "lng": -84.17,
+      "address": "Stone Mountain, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "approximate",
+      "description": "Stone Mountain Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "Smyrna Community Garden",
+      "lat": 33.8521276,
+      "lng": -84.5360625,
+      "address": "Smyrna, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "geocoded",
+      "description": "Smyrna Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G04",
+      "name": "ArtXChange",
+      "lat": 33.756,
+      "lng": -84.388,
+      "address": "Atlanta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "approximate",
+      "description": "ArtXChange is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G05",
+      "name": "A Sip of Paradise Garden",
+      "lat": 33.754,
+      "lng": -84.362,
+      "address": "Atlanta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "approximate",
+      "description": "A Sip of Paradise Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G06",
+      "name": "Grove Park Community Garden",
+      "lat": 33.772,
+      "lng": -84.436,
+      "address": "Atlanta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "approximate",
+      "description": "Grove Park Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G07",
+      "name": "Blue Heron Community Garden",
+      "lat": 33.8677317,
+      "lng": -84.3806297,
+      "address": "Atlanta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "geocoded",
+      "description": "Blue Heron Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G08",
+      "name": "PeachTree City Community Garden",
+      "lat": 33.4058394,
+      "lng": -84.5625939,
+      "address": "Peachtree City, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "geocoded",
+      "description": "PeachTree City Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G09",
+      "name": "Our Giving Garden",
+      "lat": 33.717,
+      "lng": -84.368,
+      "address": "Atlanta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "approximate",
+      "description": "Our Giving Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G10",
+      "name": "Hyde Farm Community Garden",
+      "lat": 33.911,
+      "lng": -84.492,
+      "address": "Smyrna, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "approximate",
+      "description": "Hyde Farm Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "G11",
+      "name": "Fair Oaks Community Garden",
+      "lat": 33.916,
+      "lng": -84.556,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Garden",
+      "location_precision": "approximate",
+      "description": "Fair Oaks Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "M01",
+      "name": "The Center for Children and Young Adults",
+      "lat": 33.952,
+      "lng": -84.545,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "The Center for Children and Young Adults is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "Chattahoochee Nature Center",
+      "lat": 34.0046048,
+      "lng": -84.3810143,
+      "address": "Roswell, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "geocoded",
+      "description": "Chattahoochee Nature Center is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "Cobb Extension Living Classroom",
+      "lat": 33.937,
+      "lng": -84.537,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "Cobb Extension Living Classroom is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "Green Meadows Preserve Community Garden",
+      "lat": 33.951,
+      "lng": -84.661,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "Green Meadows Preserve Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Wellstar Cobb Hospital",
+      "lat": 33.8576031,
+      "lng": -84.604519,
+      "address": "Austell, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "geocoded",
+      "description": "Wellstar Cobb Hospital is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "McFarlane Nature Park",
+      "lat": 33.984,
+      "lng": -84.651,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "McFarlane Nature Park is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "North Marietta Neighborhood Community Garden",
+      "lat": 33.985,
+      "lng": -84.546,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "North Marietta Neighborhood Community Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "Plant a row for the hungry",
+      "lat": 33.953,
+      "lng": -84.548,
+      "address": "Cobb County, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "Plant a row for the hungry is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "Reconnecting our roots community garden",
+      "lat": 33.955572,
+      "lng": -84.5448148,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "geocoded",
+      "description": "Reconnecting our roots community garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "The Cherokee and Period Garden",
+      "lat": 33.953,
+      "lng": -84.548,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "The Cherokee and Period Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M11",
+      "name": "The Wellstar Garden and Cobb County Farm Bureau",
+      "lat": 33.862,
+      "lng": -84.604,
+      "address": "Cobb County, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "The Wellstar Garden and Cobb County Farm Bureau is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "The William Root House Garden",
+      "lat": 33.953,
+      "lng": -84.548,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "The William Root House Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M13",
+      "name": "Wildlife and Rain Garden",
+      "lat": 33.953,
+      "lng": -84.548,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "approximate",
+      "description": "Wildlife and Rain Garden is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "M14",
+      "name": "Wright Environmental Education Center",
+      "lat": 34.0133345,
+      "lng": -84.4334384,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Cobb Master Gardeners",
+      "location_precision": "geocoded",
+      "description": "Wright Environmental Education Center is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Cobb Master Gardeners"
+      ]
+    },
+    {
+      "id": "P01",
+      "name": "CompostNow",
+      "lat": 33.755,
+      "lng": -84.39,
+      "address": "Atlanta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Partner",
+      "location_precision": "approximate",
+      "description": "CompostNow is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Partner"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "ServeScape",
+      "lat": 33.755,
+      "lng": -84.39,
+      "address": "Atlanta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Partner",
+      "location_precision": "approximate",
+      "description": "ServeScape is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Partner"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "Autumn Hill Nursery",
+      "lat": 33.895,
+      "lng": -84.557,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "Partner",
+      "location_precision": "approximate",
+      "description": "Autumn Hill Nursery is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "Partner"
+      ]
+    },
+    {
+      "id": "S01",
+      "name": "East Side Elementary School",
+      "lat": 33.97618,
+      "lng": -84.4386529,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "School",
+      "location_precision": "geocoded",
+      "description": "East Side Elementary School is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "School"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "Dodgen Middle School",
+      "lat": 33.9918938,
+      "lng": -84.4448861,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "School",
+      "location_precision": "geocoded",
+      "description": "Dodgen Middle School is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "School"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "Marietta Center for Advanced Academics",
+      "lat": 33.9443711,
+      "lng": -84.525535,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "School",
+      "location_precision": "geocoded",
+      "description": "Marietta Center for Advanced Academics is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "School"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "Brumby Elementary School",
+      "lat": 33.9325934,
+      "lng": -84.4587052,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "School",
+      "location_precision": "geocoded",
+      "description": "Brumby Elementary School is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "School"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "Tritt Elementary School",
+      "lat": 34.0176194,
+      "lng": -84.421486,
+      "address": "Marietta, GA",
+      "tract_id": "",
+      "established": null,
+      "category": "School",
+      "location_precision": "geocoded",
+      "description": "Tritt Elementary School is included in the Rooted in Solutions food-access network.",
+      "metrics": {
+        "pounds_produce": 0,
+        "families_served": 0,
+        "garden_plots": 0,
+        "volunteers": 0,
+        "workshops_held": 0
+      },
+      "impacts": [
+        "School"
+      ]
+    }
+  ]
+}

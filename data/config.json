@@ -1,0 +1,27 @@
+{
+ "sample_data": false,
+ "title": "Youth-Led Nonprofit fight Food Deserts and Food Insecurity",
+ "center": [
+ 33.75,
+ -84.38
+ ],
+ "zoom": 8,
+ "basemaps": {
+  "satellite": {
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+   "attribution": "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+  },
+  "plain": {
+   "url": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "attribution": "© OpenStreetMap contributors"
+  }
+ },
+ "default_basemap": "satellite",
+ "sources": {
+  "poverty": "U.S. Census Bureau ACS 2024 5-year county and place estimates",
+  "food_insecurity": "Feeding America Map the Meal Gap 2024 county estimates; city rates use the centroid county rate",
+  "city_proxy": "Mulberry city estimates use 2020 census tracts assigned by interior point; tract median incomes are household-weighted",
+  "usda": "USDA Economic Research Service Food Access Research Atlas and Food Environment Atlas used for food-access context",
+  "boundaries": "ArcGIS Emory Food Access Dashboard 2020 census tracts and U.S. Census TIGERweb incorporated-place boundaries"
+ }
+}
